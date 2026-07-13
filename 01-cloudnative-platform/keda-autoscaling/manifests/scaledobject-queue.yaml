@@ -1,0 +1,21 @@
+# Scale the MCP server based on Azure Service Bus queue depth.
+# Scales from 0 (idle savings) up to 20 pods under load.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: mcp-server-scaler
+  namespace: mcp-system
+spec:
+  scaleTargetRef:
+    name: mcp-server
+  minReplicaCount: 0
+  maxReplicaCount: 20
+  cooldownPeriod: 60
+  triggers:
+    - type: azure-servicebus
+      metadata:
+        queueName: mcp-requests
+        namespace: mcp-servicebus-ns
+        messageCount: "5"
+      authenticationRef:
+        name: azure-servicebus-auth

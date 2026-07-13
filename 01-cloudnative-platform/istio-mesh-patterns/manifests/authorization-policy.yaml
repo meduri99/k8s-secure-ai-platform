@@ -1,0 +1,22 @@
+# Zero-trust authorization: only the ingress gateway and the
+# mcp-client ServiceAccount may call the mcp-server workload.
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: mcp-server-access
+  namespace: mcp-system
+spec:
+  selector:
+    matchLabels:
+      app: mcp-server
+  action: ALLOW
+  rules:
+    - from:
+        - source:
+            principals:
+              - "cluster.local/ns/istio-system/sa/istio-ingressgateway-service-account"
+              - "cluster.local/ns/mcp-system/sa/mcp-client"
+      to:
+        - operation:
+            methods: ["POST"]
+            paths: ["/mcp/*"]

@@ -1,6 +1,6 @@
 # Keda Autoscaling
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 Event-driven autoscaling recipes for KEDA: queue-based, Kafka-based, and cron-based scalers.
 

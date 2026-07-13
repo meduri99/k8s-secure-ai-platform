@@ -1,6 +1,6 @@
 # Mcp Server On Aks
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 MCP (Model Context Protocol) server deployed as a containerized pod with Istio sidecar and KEDA scaling.
 

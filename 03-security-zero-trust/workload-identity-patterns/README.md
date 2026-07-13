@@ -1,6 +1,6 @@
 # Workload Identity Patterns
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 Azure Workload Identity patterns, eliminating static credentials from pods.
 

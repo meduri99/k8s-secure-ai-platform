@@ -1,6 +1,6 @@
 # Policy As Code
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 Azure Policy / OPA Gatekeeper guardrails as code for AKS governance.
 

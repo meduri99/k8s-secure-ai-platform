@@ -1,0 +1,58 @@
+<svg width="680" height="420" viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>MCP server on AKS architecture</title>
+  <desc>AI Foundry client calls an MCP server pod on AKS through an Istio ingress gateway with mTLS, the MCP server pod has an Istio sidecar and is scaled by KEDA based on request queue depth, and it calls downstream tools such as Gmail, Google Drive, or internal APIs, authenticating via Workload Identity to Azure Key Vault.</desc>
+  <style>
+    text { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    .th { font-size: 14px; font-weight: 600; }
+    .ts { font-size: 12px; fill: #444; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="30" width="160" height="60" rx="10" fill="#EEEDFE" stroke="#7F77DD"/>
+  <text class="th" x="120" y="55" text-anchor="middle" fill="#3C3489">AI Foundry</text>
+  <text class="ts" x="120" y="73" text-anchor="middle" fill="#534AB7">MCP client</text>
+
+  <line x1="200" y1="60" x2="250" y2="60" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="250" y="30" width="170" height="60" rx="10" fill="#FAECE7" stroke="#D85A30"/>
+  <text class="th" x="335" y="55" text-anchor="middle" fill="#4A1B0C">Istio ingress gateway</text>
+  <text class="ts" x="335" y="73" text-anchor="middle" fill="#993C1D">mTLS terminated here</text>
+
+  <line x1="335" y1="90" x2="335" y2="130" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="130" y="134" width="420" height="140" rx="16" fill="#f7f7f7" stroke="#999"/>
+  <text class="ts" x="150" y="156" fill="#333">AKS namespace: mcp-system</text>
+
+  <rect x="160" y="170" width="180" height="80" rx="10" fill="#E6F1FB" stroke="#378ADD"/>
+  <text class="th" x="250" y="196" text-anchor="middle" fill="#0C447C">MCP server pod</text>
+  <text class="ts" x="250" y="214" text-anchor="middle" fill="#185FA5">+ Istio sidecar</text>
+  <text class="ts" x="250" y="230" text-anchor="middle" fill="#185FA5">Scaled by KEDA</text>
+
+  <rect x="380" y="170" width="150" height="80" rx="10" fill="#E1F5EE" stroke="#1D9E75"/>
+  <text class="th" x="455" y="200" text-anchor="middle" fill="#085041">KEDA ScaledObject</text>
+  <text class="ts" x="455" y="218" text-anchor="middle" fill="#0F6E56">Queue depth trigger</text>
+
+  <line x1="380" y1="210" x2="342" y2="210" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <line x1="250" y1="250" x2="250" y2="290" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="150" y="294" width="200" height="60" rx="10" fill="#FAEEDA" stroke="#BA7517"/>
+  <text class="th" x="250" y="318" text-anchor="middle" fill="#412402">Workload Identity</text>
+  <text class="ts" x="250" y="336" text-anchor="middle" fill="#854F0B">Federated credential, no static secrets</text>
+
+  <line x1="250" y1="354" x2="250" y2="380" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="130" y="384" width="240" height="30" rx="8" fill="#f7f7f7" stroke="#999"/>
+  <text class="ts" x="250" y="403" text-anchor="middle" fill="#333">Azure Key Vault (secrets/certs)</text>
+
+  <line x1="410" y1="210" x2="440" y2="210" stroke="#666" stroke-width="1.5"/>
+  <line x1="530" y1="140" x2="530" y2="384" stroke="none"/>
+  <rect x="430" y="290" width="200" height="60" rx="10" fill="#FBEAF0" stroke="#D4537E"/>
+  <text class="th" x="530" y="314" text-anchor="middle" fill="#4B1528">Downstream tools</text>
+  <text class="ts" x="530" y="332" text-anchor="middle" fill="#993556">Gmail, Drive, internal APIs</text>
+  <line x1="340" y1="210" x2="430" y2="310" stroke="#666" stroke-width="1.5" marker-end="url(#arrow)" opacity="0.6"/>
+</svg>

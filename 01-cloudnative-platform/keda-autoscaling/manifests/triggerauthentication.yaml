@@ -1,0 +1,10 @@
+# Uses Workload Identity, not a connection-string secret,
+# to authenticate KEDA against Azure Service Bus.
+apiVersion: keda.sh/v1alpha1
+kind: TriggerAuthentication
+metadata:
+  name: azure-servicebus-auth
+  namespace: mcp-system
+spec:
+  podIdentity:
+    provider: azure-workload

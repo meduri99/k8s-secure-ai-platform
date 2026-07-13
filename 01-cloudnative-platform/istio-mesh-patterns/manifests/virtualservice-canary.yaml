@@ -1,0 +1,21 @@
+# Traffic-splitting pattern for canary rollouts:
+# 90% to stable, 10% to canary, based on subset labels
+# defined in a matching DestinationRule.
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: mcp-server
+  namespace: mcp-system
+spec:
+  hosts:
+    - mcp-server
+  http:
+    - route:
+        - destination:
+            host: mcp-server
+            subset: stable
+          weight: 90
+        - destination:
+            host: mcp-server
+            subset: canary
+          weight: 10

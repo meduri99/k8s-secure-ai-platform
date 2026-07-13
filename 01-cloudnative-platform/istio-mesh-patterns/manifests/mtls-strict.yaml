@@ -1,0 +1,10 @@
+# Enforce strict mTLS mesh-wide.
+# Any plaintext traffic between mesh pods will be rejected.
+apiVersion: security.istio.io/v1
+kind: PeerAuthentication
+metadata:
+  name: default
+  namespace: istio-system
+spec:
+  mtls:
+    mode: STRICT

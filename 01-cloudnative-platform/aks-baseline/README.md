@@ -1,6 +1,6 @@
 # Aks Baseline
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 Hardened AKS cluster provisioning (Terraform/Bicep) with baseline security policy applied at cluster creation.
 

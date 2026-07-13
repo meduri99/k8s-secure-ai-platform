@@ -1,0 +1,13 @@
+# Baseline: deny all ingress/egress by default in every namespace
+# this is applied to. Explicit allow policies (below) punch
+# targeted holes for required traffic only.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: deny-all-default
+  namespace: mcp-system
+spec:
+  podSelector: {}
+  policyTypes:
+    - Ingress
+    - Egress

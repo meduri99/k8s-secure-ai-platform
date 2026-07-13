@@ -1,6 +1,6 @@
 # Network Policy Lib
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 Reusable NetworkPolicy sets (Calico/Cilium) for common zero-trust segmentation scenarios.
 

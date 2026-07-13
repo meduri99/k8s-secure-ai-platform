@@ -1,0 +1,22 @@
+# OPA Gatekeeper ConstraintTemplate: reject any pod in a
+# workload namespace that does NOT carry the Workload Identity
+# label, preventing accidental use of static credentials.
+apiVersion: templates.gatekeeper.sh/v1
+kind: ConstraintTemplate
+metadata:
+  name: requireworkloadidentity
+spec:
+  crd:
+    spec:
+      names:
+        kind: RequireWorkloadIdentity
+  targets:
+    - target: admission.k8s.gatekeeper.sh
+      rego: |
+        package requireworkloadidentity
+
+        violation[{"msg": msg}] {
+          input.review.object.kind == "Pod"
+          not input.review.object.metadata.labels["azure.workload.identity/use"]
+          msg := "Pods must set label azure.workload.identity/use=true"
+        }
