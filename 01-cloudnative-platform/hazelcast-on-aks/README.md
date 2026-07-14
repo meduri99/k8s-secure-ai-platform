@@ -1,6 +1,6 @@
 # Hazelcast On Aks
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 Hazelcast IMDG on AKS: CP subsystem/Raft, split-brain protection, rolling upgrade patterns.
 

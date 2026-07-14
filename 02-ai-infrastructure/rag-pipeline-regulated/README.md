@@ -1,6 +1,6 @@
 # Rag Pipeline Regulated
 
-**Status:** Planned
+**Status:** Sample added — see files in this folder
 
 RAG pipeline pattern designed for regulated-industry constraints: data residency, PII handling, auditability.
 

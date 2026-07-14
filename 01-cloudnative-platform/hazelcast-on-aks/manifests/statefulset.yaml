@@ -1,0 +1,114 @@
+# Hazelcast IMDG cluster on AKS. Runs as a StatefulSet for stable
+# network identity (needed for cluster member discovery) with
+# anti-affinity to spread members across nodes/zones.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: hazelcast
+  namespace: hazelcast
+spec:
+  serviceName: hazelcast
+  replicas: 5
+  podManagementPolicy: Parallel
+  selector:
+    matchLabels:
+      app: hazelcast
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: hazelcast
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app: hazelcast
+                topologyKey: topology.kubernetes.io/zone
+      containers:
+        - name: hazelcast
+          image: hazelcast/hazelcast:5.6
+          ports:
+            - containerPort: 5701
+              name: hazelcast
+          env:
+            - name: HZ_CLUSTERNAME
+              value: "aks-prod-cluster"
+            - name: HZ_NETWORK_JOIN_KUBERNETES_ENABLED
+              value: "true"
+            - name: HZ_NETWORK_JOIN_KUBERNETES_SERVICENAME
+              value: "hazelcast"
+            - name: HZ_NETWORK_JOIN_KUBERNETES_NAMESPACE
+              value: "hazelcast"
+          volumeMounts:
+            - name: hazelcast-config
+              mountPath: /opt/hazelcast/config_ext
+          readinessProbe:
+            httpGet:
+              path: /hazelcast/health/ready
+              port: 5701
+            initialDelaySeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /hazelcast/health/node-state
+              port: 5701
+            initialDelaySeconds: 30
+          resources:
+            requests:
+              cpu: 1
+              memory: 2Gi
+            limits:
+              cpu: 2
+              memory: 4Gi
+      volumes:
+        - name: hazelcast-config
+          configMap:
+            name: hazelcast-configuration
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: hazelcast
+  namespace: hazelcast
+spec:
+  clusterIP: None
+  selector:
+    app: hazelcast
+  ports:
+    - port: 5701
+      name: hazelcast
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: hazelcast
+  namespace: hazelcast
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: hazelcast-cluster-role
+  namespace: hazelcast
+rules:
+  - apiGroups: [""]
+    resources: ["endpoints", "pods", "services"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: hazelcast-cluster-rolebinding
+  namespace: hazelcast
+subjects:
+  - kind: ServiceAccount
+    name: hazelcast
+roleRef:
+  kind: Role
+  name: hazelcast-cluster-role
+  apiGroup: rbac.authorization.k8s.io

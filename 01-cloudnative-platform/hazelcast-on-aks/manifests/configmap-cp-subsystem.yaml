@@ -1,0 +1,32 @@
+# CP Subsystem config: 3-member Raft group for strongly-consistent
+# primitives (FencedLock, IAtomicLong), separate from the 5-member
+# IMap cluster. Group size must stay odd (3, 5, or 7).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hazelcast-configuration
+  namespace: hazelcast
+data:
+  hazelcast.yaml: |
+    hazelcast:
+      cluster-name: aks-prod-cluster
+      cp-subsystem:
+        cp-member-count: 3
+        group-size: 3
+        session-time-to-live-seconds: 300
+        session-heartbeat-interval-seconds: 5
+        missing-cp-member-auto-removal-seconds: 14400
+      network:
+        join:
+          kubernetes:
+            enabled: true
+            service-name: hazelcast
+            namespace: hazelcast
+        partition-group:
+          group-type: ZONE_AWARE
+      split-brain-protection:
+        default:
+          enabled: true
+          minimum-cluster-size: 3
+          protect-on:
+            - split-brain-protection-on: WRITE

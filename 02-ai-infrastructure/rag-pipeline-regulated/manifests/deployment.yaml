@@ -1,0 +1,47 @@
+# RAG service deployment, region-pinned via nodeSelector to keep
+# compute co-located with the approved-region vector store and
+# embedding endpoint (data residency requirement).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rag-service
+  namespace: ai-workloads
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: rag-service
+  template:
+    metadata:
+      labels:
+        app: rag-service
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: rag-service-sa
+      nodeSelector:
+        topology.kubernetes.io/region: eastus
+      containers:
+        - name: rag-service
+          image: <your-acr-name>.azurecr.io/rag-service:0.1.0
+          env:
+            - name: AI_FOUNDRY_EMBEDDING_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: rag-service-config
+                  key: embedding-endpoint
+            - name: AI_FOUNDRY_CHAT_ENDPOINT
+              valueFrom:
+                secretKeyRef:
+                  name: rag-service-config
+                  key: chat-endpoint
+            - name: EMBEDDING_REGION
+              value: "eastus"
+            - name: VECTOR_STORE_REGION
+              value: "eastus"
+          resources:
+            requests:
+              cpu: 500m
+              memory: 512Mi
+            limits:
+              cpu: 1
+              memory: 1Gi
